@@ -1,0 +1,1211 @@
+/* ==========================================================================
+   Learnify Brand Design System - Workspace Dashboard Stylesheet (Sidebar-Free)
+   ========================================================================== */
+
+:root {
+    --bg-primary: #0a0a0c;       /* Deepest anthracite */
+    --bg-secondary: #121215;     /* Dark gray canvas */
+    --bg-card: #16161a;          /* Rich card back */
+    --bg-input: #1b1b22;         /* Dark input back */
+    
+    --text-main: #f0f1f3;        /* Bright silver text */
+    --text-muted: #8e9099;       /* Muted gray text */
+    --text-dark: #121215;        /* Dark text on gold */
+    
+    --gold-bright: #fcd55c;      /* Neon gold */
+    --gold-accent: #d4af37;      /* Classic gold */
+    --gold-muted: #a38323;       /* Bronze-gold */
+    --gold-dark: #2c240d;        /* Deep gold shadow */
+    --gold-border: rgba(212, 175, 55, 0.15);
+    --gold-border-focus: rgba(212, 175, 55, 0.4);
+    
+    /* Gradients */
+    --gold-gradient: linear-gradient(135deg, #ffe082 0%, #d4af37 50%, #9a7812 100%);
+    --gold-gradient-hover: linear-gradient(135deg, #fff2cc 0%, #e8c450 50%, #b8901a 100%);
+    --dark-gold-btn: linear-gradient(135deg, #2b230d 0%, #171306 100%);
+    
+    /* Shadows */
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.6);
+    --shadow-gold: 0 0 15px rgba(212, 175, 55, 0.06);
+    --shadow-gold-active: 0 0 25px rgba(212, 175, 55, 0.15);
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base resets & styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-accent);
+}
+
+/* Dashboard Outer Layout */
+.dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   1. TOP NAVIGATION HEADER & TOGGLES
+   ========================================================================== */
+.top-header {
+    height: 70px;
+    background-color: rgba(10, 10, 12, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    flex-shrink: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffffff;
+}
+
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: var(--gold-gradient);
+    color: var(--bg-primary);
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+.header-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 2rem;
+}
+
+.header-toggles {
+    display: flex;
+    gap: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--gold-border);
+    padding: 0.25rem;
+    border-radius: 12px;
+}
+
+.workspace-toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.workspace-toggle-btn:hover {
+    color: var(--gold-bright);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.workspace-toggle-btn.active {
+    background: var(--gold-gradient);
+    color: var(--bg-primary);
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.profile-box {
+    display: flex;
+    align-items: center;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    padding-right: 1.5rem;
+}
+
+.header-logout-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 69, 58, 0.3);
+    color: #ff453a;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.header-logout-btn:hover {
+    background-color: #ff453a;
+    color: #ffffff;
+    border-color: #ff453a;
+    box-shadow: 0 4px 15px rgba(255, 69, 58, 0.2);
+}
+
+/* ==========================================================================
+   2. MAIN WORKSPACE CONTAINER
+   ========================================================================== */
+.main-content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: var(--bg-secondary);
+}
+
+.workspace-grid-container {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Row-Level Flex Layout for Fluid Adaptability */
+.workspace-top-row {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.workspace-bottom-row {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+/* Flex sizing rules when items are open */
+.video-card {
+    flex: 1.2;
+    min-width: 450px;
+    transition: var(--transition);
+}
+
+.compiler-card {
+    flex: 1;
+    min-width: 400px;
+    transition: var(--transition);
+}
+
+.notes-card {
+    flex: 1;
+    min-height: 480px;
+    min-width: 300px;
+    transition: var(--transition);
+}
+
+.calculator-card-inline {
+    flex: 1;
+    min-height: 480px;
+    min-width: 300px;
+    transition: var(--transition);
+}
+
+.ai-chat-card-inline {
+    flex: 1;
+    min-height: 480px;
+    min-width: 300px;
+    transition: var(--transition);
+}
+
+/* Hide classes */
+.hidden-card {
+    display: none !important;
+}
+
+/* CARD SYSTEM */
+.video-card, .compiler-card, .notes-card, .calculator-card-inline, .ai-chat-card-inline {
+    background-color: var(--bg-card);
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.video-card:focus-within, .compiler-card:focus-within, .notes-card:focus-within, .calculator-card-inline:focus-within, .ai-chat-card-inline:focus-within {
+    border-color: var(--gold-accent);
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+}
+
+.card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Header close buttons */
+.card-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.card-close-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   3. VIDEO PLAYER CARD
+   ========================================================================== */
+.video-info-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 70%;
+}
+
+.video-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold-accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.video-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.action-icon-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.action-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.gold-btn-outline {
+    border-color: var(--gold-border);
+    color: var(--gold-accent);
+}
+
+.gold-btn-outline:hover {
+    border-color: var(--gold-accent);
+    background-color: rgba(212, 175, 55, 0.08);
+}
+
+.video-body {
+    position: relative;
+    background-color: #000;
+    aspect-ratio: 16/9;
+    width: 100%;
+}
+
+.video-player {
+    width: 100%;
+    height: 100%;
+}
+
+.video-player iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.video-footer {
+    padding: 0.85rem 1.5rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.watch-youtube-link {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.watch-youtube-link:hover {
+    color: #ffffff;
+}
+
+.yt-brand {
+    color: #ff0000;
+    font-weight: 600;
+}
+
+.comment-count-badge {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Fullscreen mode card styling override */
+.video-card.fullscreen-mode {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    border-radius: 0;
+    border: none;
+}
+
+.video-card.fullscreen-mode .video-body {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+/* ==========================================================================
+   4. CODE COMPILER STYLING
+   ========================================================================== */
+.compiler-title-group h3 {
+    margin-bottom: 0.15rem;
+}
+
+.compiler-title-group .sub-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.compiler-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.compiler-lang-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lang-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.language-select {
+    background-color: var(--bg-input);
+    border: 1px solid var(--gold-border);
+    color: #ffffff;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.language-select:focus {
+    border-color: var(--gold-accent);
+}
+
+/* Compiler file tabs */
+.editor-tabs-bar {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    padding: 0 0.5rem;
+}
+
+.editor-tab {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.editor-tab:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.editor-tab.active {
+    color: #ffffff;
+    background-color: var(--bg-card);
+    border-bottom-color: var(--gold-accent);
+    font-weight: 600;
+}
+
+.tab-icon {
+    font-size: 0.95rem;
+}
+
+.text-python { color: #306998; }
+.text-java { color: #f89820; }
+.text-c { color: #5c6bc0; }
+.text-cpp { color: #004482; }
+
+/* Editor & Console container */
+.compiler-workspace {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.editor-container {
+    flex: 1.3;
+    min-width: 320px;
+    display: flex;
+    background-color: #0d0d10;
+    border-right: 1px solid rgba(255, 255, 255, 0.03);
+    position: relative;
+}
+
+.line-numbers {
+    padding: 1rem 0.5rem 1rem 1rem;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.15);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    user-select: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.code-editor {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: #e3e4e6;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.compiler-actions-output {
+    flex: 1;
+    min-width: 240px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.compiler-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.run-btn, .download-btn {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: var(--transition);
+}
+
+.run-btn {
+    background: var(--gold-gradient);
+    color: var(--bg-primary);
+    border: none;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+}
+
+.run-btn:hover {
+    background: var(--gold-gradient-hover);
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+    transform: translateY(-1px);
+}
+
+.download-btn {
+    background: var(--dark-gold-btn);
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-border);
+}
+
+.download-btn:hover {
+    border-color: var(--gold-accent);
+    background: rgba(212, 175, 55, 0.05);
+    transform: translateY(-1px);
+}
+
+.console-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 150px;
+}
+
+.console-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.console-box {
+    flex: 1;
+    background-color: #09090b;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 0.85rem;
+    overflow-y: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+}
+
+.code-output {
+    color: #a1a1aa;
+    white-space: pre-wrap;
+}
+
+/* ==========================================================================
+   5. MY NOTES CARD STYLING
+   ========================================================================== */
+.notes-toolbar {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0.6rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.toolbar-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--gold-gradient);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.toolbar-btn:hover {
+    background: var(--gold-gradient-hover);
+    transform: scale(1.05);
+}
+
+.toolbar-btn.save-btn {
+    background: #000;
+    color: var(--gold-accent);
+    border: 1px solid var(--gold-border);
+    margin-left: auto;
+}
+
+.toolbar-btn.save-btn:hover {
+    border-color: var(--gold-accent);
+    background: var(--gold-dark);
+}
+
+.notes-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.notes-area {
+    flex: 1;
+    width: 100%;
+    outline: none;
+    padding: 1.5rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #e4e4e7;
+    line-height: 1.7;
+    overflow-y: auto;
+}
+
+.notes-area h3 {
+    margin-bottom: 1rem;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.25rem;
+}
+
+.notes-area h4 {
+    margin: 1.25rem 0 0.5rem;
+    color: var(--gold-bright);
+}
+
+.notes-area ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.notes-area li {
+    margin-bottom: 0.4rem;
+}
+
+.notes-area pre {
+    background-color: #0c0c0e;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+}
+
+.notes-area code {
+    color: #e8a054;
+}
+
+/* ==========================================================================
+   6. INLINE CALCULATOR CARD
+   ========================================================================== */
+.calculator-card-inline {
+    padding: 0;
+}
+
+.calculator-card-inline .calc-header {
+    background-color: rgba(212, 175, 55, 0.08);
+}
+
+.calculator-card-inline .calculator-body {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.calculator-card-inline .calc-display {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1.5rem;
+    font-family: 'Fira Code', monospace;
+    text-align: right;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: #09090b;
+    color: #ffffff;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 1rem;
+}
+
+.calculator-card-inline .calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.calculator-card-inline .calc-btn {
+    padding: 0.85rem;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: var(--transition);
+}
+
+.calculator-card-inline .num-btn {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: #ffffff;
+}
+
+.calculator-card-inline .num-btn:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.calculator-card-inline .op-btn {
+    background-color: rgba(212, 175, 55, 0.06);
+    color: var(--gold-accent);
+    border-color: rgba(212, 175, 55, 0.1);
+}
+
+.calculator-card-inline .op-btn:hover {
+    background-color: rgba(212, 175, 55, 0.15);
+    border-color: var(--gold-accent);
+}
+
+.calculator-card-inline .eq-btn {
+    background: var(--gold-gradient);
+    color: var(--bg-primary);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.calculator-card-inline .eq-btn:hover {
+    background: var(--gold-gradient-hover);
+}
+
+/* ==========================================================================
+   7. INLINE AI CHATBOT CARD
+   ========================================================================== */
+.ai-chat-card-inline {
+    padding: 0;
+}
+
+.ai-chat-card-inline .ai-helper-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Selection view inside AI Widget */
+.ai-chat-card-inline .ai-selection-view {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.ai-chat-card-inline .selection-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ai-chat-card-inline .selection-header h4 {
+    font-size: 1.05rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.question-icon {
+    color: var(--gold-accent);
+}
+
+.selection-info {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.ai-chat-card-inline .ai-options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.ai-chat-card-inline .ai-service-btn {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: var(--transition);
+}
+
+.ai-chat-card-inline .ai-service-btn:hover {
+    background: rgba(212, 175, 55, 0.06);
+    border-color: rgba(212, 175, 55, 0.2);
+}
+
+.service-icon {
+    font-size: 1.1rem;
+}
+
+/* Chat frame iframe view */
+.ai-chat-card-inline .ai-iframe-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.ai-chat-card-inline .ai-chat-meta {
+    padding: 0.5rem 1rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.current-ai-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+}
+
+.change-ai-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.change-ai-btn:hover {
+    color: #ffffff;
+}
+
+.ai-chat-card-inline .iframe-container {
+    flex: 1;
+    background: #ffffff;
+    position: relative;
+    min-height: 250px;
+}
+
+.ai-widget-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.ai-chat-card-inline .iframe-actions {
+    padding: 0.5rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.refresh-chat-btn {
+    background: transparent;
+    border: 1px solid var(--gold-border);
+    color: var(--gold-accent);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.refresh-chat-btn:hover {
+    border-color: var(--gold-accent);
+    background-color: rgba(212, 175, 55, 0.05);
+}
+
+/* Chat Input Area */
+.ai-helper-input-section {
+    padding: 0.85rem 1.25rem;
+    background-color: #121215;
+    border-top: 1px solid var(--gold-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.input-area-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.widget-chat-input {
+    flex: 1;
+    background-color: var(--bg-input);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.widget-chat-input:focus {
+    border-color: var(--gold-accent);
+}
+
+.send-prompt-btn {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-accent);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.send-prompt-btn:hover {
+    background: var(--gold-gradient);
+    color: var(--bg-primary);
+    border: none;
+}
+
+.quick-prompt-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.quick-prompt-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.quick-prompt-btn {
+    background-color: #26231e;
+    border: 1px solid #3d3727;
+    color: var(--gold-accent);
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.quick-prompt-btn:hover {
+    border-color: var(--gold-accent);
+    background-color: #2f2a24;
+}
+
+.quick-prompt-btn .icon-right {
+    font-size: 0.75rem;
+    transition: var(--transition);
+}
+
+.quick-prompt-btn:hover .icon-right {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   8. POPUPS AND GENERAL OVERLAYS
+   ========================================================================== */
+.general-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+.popup-card {
+    width: 400px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.popup-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+.popup-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    color: #ffffff;
+}
+
+.popup-body {
+    padding: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE DESIGN RULES
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .workspace-top-row, .workspace-bottom-row {
+        flex-direction: column;
+    }
+    
+    .video-card, .compiler-card, .notes-card, .calculator-card-inline, .ai-chat-card-inline {
+        width: 100%;
+        min-width: 100%;
+    }
+    
+    .header-center {
+        display: none; /* Hide header toggles on smaller screens to save space */
+    }
+}
+
+@media (max-width: 600px) {
+    .top-header {
+        padding: 0 1rem;
+    }
+    
+    .profile-info {
+        display: none;
+    }
+    
+    .workspace-grid-container {
+        padding: 0.75rem;
+        gap: 0.75rem;
+    }
+    
+    .card-header {
+        padding: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .video-header-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .compiler-workspace {
+        flex-direction: column;
+    }
+    
+    .editor-container {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+}

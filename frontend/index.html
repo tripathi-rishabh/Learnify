@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnify - Learn Smarter</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Premium Header & Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">L</span>Learnify
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#team">Team</a></li>
+                <li id="loginLink"><a href="/login">Login</a></li>
+                <li id="signupLink"><a href="/signup">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-glow"></div>
+            <h1>Transform Your Learning with <span class="highlight-text">Learnify</span></h1>
+            <p class="hero-subtitle">A unified interactive environment to watch, code, take notes, and consult AI helpers—all in one workspace.</p>
+            
+            <div class="link-input-card">
+                <div class="input-wrapper">
+                    <i class="fa-brands fa-youtube input-icon"></i>
+                    <input 
+                        type="text" 
+                        id="videoLink" 
+                        class="link-input" 
+                        placeholder="Paste your YouTube video link here..."
+                    >
+                </div>
+                <button class="learnify-btn" onclick="openLearnifyPage()">
+                    <span>Learnify Me</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="quick-tips">
+                <span><i class="fa-solid fa-bolt text-gold"></i> Paste any YouTube tutorial link to instantly launch the editor workspace.</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="section-header">
+                <div class="section-badge">ABOUT US</div>
+                <h2>Interactive, Connected Education</h2>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-text-card">
+                    <p>
+                        Welcome to <strong>Learnify</strong> — a unified platform designed to <strong>transform the way students learn, practice, and grow</strong>. We believe learning should be interactive, engaging, and accessible all in one place.
+                    </p>
+                    <p>
+                        At Learnify, users can explore a <strong>dynamic environment</strong> that combines multiple learning tools in a single window, saving time and keeping you in the flow.
+                    </p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-code"></i></div>
+                        <h3>Online Compiler</h3>
+                        <p>Write and run Java, Python, C, and C++ with instant console results.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-calculator"></i></div>
+                        <h3>Smart Calculator</h3>
+                        <p>Quick calculations at your fingertips without breaking your focus.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-pen-to-square"></i></div>
+                        <h3>Rich Notes</h3>
+                        <p>Jot down ideas, format code, highlight concepts, and download notes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-robot"></i></div>
+                        <h3>AI Chatbot Options</h3>
+                        <p>Access HuggingChat, ChatGPT, Gemini, Copilot, or Perplexity seamlessly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="section">
+            <div class="section-header">
+                <div class="section-badge">DEVELOPER</div>
+                <h2>The Creator Behind Learnify</h2>
+            </div>
+            
+            <div class="mentor-section">
+                <div class="mentor-card">
+                    <div class="mentor-avatar">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <div class="mentor-details">
+                        <span class="role-badge">CREATOR & DEVELOPER</span>
+                        <h3>Rishabh Tripathi</h3>
+                        <p>Learnify was designed, built, and optimized from the ground up by Rishabh Tripathi as a unified, interactive environment to help students watch tutorials, compile code, execute algorithms, take notes, and interact with AI assistants—all without switching tabs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section brand-info">
+                <div class="logo"><span class="logo-icon">L</span>Learnify</div>
+                <p>Smart, connected, and creative education. Write, code, calculate, and chat without switching tabs.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><a href="mailto:adarsrajput234@gmail.com"><i class="fa-solid fa-envelope text-gold"></i> support@learnify.com</a></p>
+                <p><a href="tel:xxxxxxxxxx"><i class="fa-solid fa-phone text-gold"></i> xxxxxxxxxx</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <p><i class="fa-solid fa-clock text-gold"></i> Available 24/7 for your queries</p>
+                <p>FAQ | Help Center | Documentation</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Learnify. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

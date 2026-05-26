@@ -1,0 +1,17 @@
+{
+  "name": "learnify",
+  "version": "1.0.0",
+  "description": "Learnify - Premium workspace with video tutorials, code compiler, and notes sync.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  },
+  "author": "Learnify Team",
+  "license": "ISC"
+}

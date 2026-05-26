@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnify - Sign Up</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 150px);
+            padding: 2rem 1rem;
+            position: relative;
+        }
+        
+        .auth-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow-gold);
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-card:focus-within {
+            border-color: var(--border-color-active);
+            box-shadow: var(--shadow-glow), var(--shadow-gold);
+        }
+
+        .auth-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .auth-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 0.5rem;
+        }
+
+        .auth-header p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .input-box-wrapper {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .input-box-wrapper:focus-within {
+            border-color: var(--gold-accent);
+        }
+
+        .input-box-wrapper input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .input-box-wrapper input::placeholder {
+            color: #4b4c52;
+        }
+
+        .input-box-wrapper i {
+            color: var(--text-muted);
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .auth-btn {
+            background: var(--gold-gradient);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.9rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+            margin-top: 0.5rem;
+        }
+
+        .auth-btn:hover {
+            background: var(--gold-gradient-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+        }
+
+        .auth-error {
+            background-color: rgba(255, 59, 48, 0.1);
+            border: 1px solid rgba(255, 59, 48, 0.3);
+            color: #ff453a;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: none;
+            text-align: center;
+        }
+
+        .auth-footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--gold-accent);
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+            color: var(--gold-bright);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" style="cursor: pointer;" onclick="window.location.href='/'">
+                <span class="logo-icon">L</span>Learnify
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/signup" class="active">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="auth-container">
+        <div class="hero-glow" style="top: 50%; left: 50%;"></div>
+        
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo" style="justify-content: center;">
+                    <span class="logo-icon">L</span>
+                </div>
+                <h2>Create Account</h2>
+                <p>Register now to start saving notes and code</p>
+            </div>
+            
+            <div id="errorMessage" class="auth-error">Error message...</div>
+            
+            <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label" for="fullname">Full Name</label>
+                    <div class="input-box-wrapper">
+                        <i class="fa-solid fa-id-card"></i>
+                        <input type="text" id="fullname" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <div class="input-box-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" placeholder="Choose a username" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-box-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Create a strong password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <span>Sign Up</span> <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Already have an account? <a href="/login">Log in</a></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: 0;">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Learnify. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const fullname = document.getElementById('fullname').value;
+            const errorBox = document.getElementById('errorMessage');
+            
+            errorBox.style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, fullname })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Check if there is a pending video URL from landing page
+                    const pendingVideo = localStorage.getItem('pendingVideoId');
+                    if (pendingVideo) {
+                        localStorage.removeItem('pendingVideoId');
+                        window.location.href = `/learning.html?v=${pendingVideo}`;
+                    } else {
+                        // Redirect to default learning environment
+                        window.location.href = '/learning.html';
+                    }
+                } else {
+                    errorBox.textContent = data.error || 'Signup failed.';
+                    errorBox.style.display = 'block';
+                }
+            } catch (err) {
+                errorBox.textContent = 'Server connection error. Please try again.';
+                errorBox.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

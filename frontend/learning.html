@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnify - Workspace Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="learning-style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div class="header-left">
+                <div class="logo" style="cursor: pointer;" onclick="window.location.href='/'">
+                    <span class="logo-icon">L</span>Learnify
+                </div>
+            </div>
+            
+            <!-- Workspace Toggle Buttons in the Center of Header -->
+            <div class="header-center">
+                <div class="header-toggles">
+                    <button id="toggle-video" class="workspace-toggle-btn active" onclick="toggleFeature('video')">
+                        <i class="fa-solid fa-video"></i> <span>Video</span>
+                    </button>
+                    <button id="toggle-compiler" class="workspace-toggle-btn active" onclick="toggleFeature('compiler')">
+                        <i class="fa-solid fa-code"></i> <span>Compiler</span>
+                    </button>
+                    <button id="toggle-notes" class="workspace-toggle-btn active" onclick="toggleFeature('notes')">
+                        <i class="fa-solid fa-pen-to-square"></i> <span>Notes</span>
+                    </button>
+                    <button id="toggle-calculator" class="workspace-toggle-btn active" onclick="toggleFeature('calculator')">
+                        <i class="fa-solid fa-calculator"></i> <span>Calculator</span>
+                    </button>
+                    <button id="toggle-ai" class="workspace-toggle-btn active" onclick="toggleFeature('ai')">
+                        <i class="fa-solid fa-robot"></i> <span>AI Helper</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="profile-box">
+                    <div class="profile-info">
+                        <span class="profile-name" id="userProfileName">Loading User...</span>
+                    </div>
+                </div>
+                <button class="header-logout-btn" onclick="logoutUser()">
+                    <span>Logout</span> <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="main-content-area no-sidebar">
+            <main class="workspace-grid-container">
+                <!-- TOP ROW: Video Player (Left) and Code Compiler (Right) -->
+                <div class="workspace-top-row">
+                    <!-- VIDEO PLAYER CARD -->
+                    <div id="videoSection" class="video-card">
+                        <div class="card-header video-header">
+                            <div class="video-info-header">
+                                <span class="video-tag"><i class="fa-brands fa-youtube"></i> Active Tutorial</span>
+                                <h3 id="videoTitle">React Fundamentals: Building with Components (CS50)</h3>
+                            </div>
+                            <div class="video-header-controls">
+                                <button id="fullscreenBtn" class="action-icon-btn gold-btn-outline" onclick="toggleFullscreen()" title="Fullscreen">
+                                    <i class="fa-solid fa-expand"></i> Fullscreen
+                                </button>
+                                <button class="card-close-btn" onclick="toggleFeature('video')" title="Close Card">✕</button>
+                            </div>
+                        </div>
+                        <div class="video-body">
+                            <div id="videoPlayer" class="video-player">
+                                <iframe 
+                                    id="youtubeFrame" 
+                                    src="" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                        </div>
+                        <div class="card-footer video-footer">
+                            <a href="#" id="watchOnYoutube" target="_blank" class="watch-youtube-link">
+                                Watch on <span class="yt-brand"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                            </a>
+                            <div class="comment-count-badge">
+                                <i class="fa-regular fa-comment-dots"></i> <span>427</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CODE COMPILER CARD -->
+                    <div id="compilerSection" class="compiler-card">
+                        <div class="card-header">
+                            <div class="compiler-title-group">
+                                <h3>Code Compiler</h3>
+                                <p class="sub-label">Live Code Editor</p>
+                            </div>
+                            <div class="compiler-header-controls">
+                                <div class="compiler-lang-wrapper">
+                                    <label for="languageSelect" class="lang-label">Language: </label>
+                                    <select id="languageSelect" class="language-select" onchange="changeLanguageFromSelect()">
+                                        <option value="python">Python</option>
+                                        <option value="java">Java</option>
+                                        <option value="c">C</option>
+                                        <option value="cpp">C++</option>
+                                    </select>
+                                </div>
+                                <button class="card-close-btn" onclick="toggleFeature('compiler')" title="Close Card">✕</button>
+                            </div>
+                        </div>
+                        
+                        <!-- File Tabs -->
+                        <div class="editor-tabs-bar">
+                            <div id="tab-python" class="editor-tab active" onclick="selectLanguageTab('python')">
+                                <i class="fa-brands fa-python tab-icon text-python"></i>
+                                <span>main.py</span>
+                            </div>
+                            <div id="tab-java" class="editor-tab" onclick="selectLanguageTab('java')">
+                                <i class="fa-brands fa-java tab-icon text-java"></i>
+                                <span>Main.java</span>
+                            </div>
+                            <div id="tab-c" class="editor-tab" onclick="selectLanguageTab('c')">
+                                <i class="fa-solid fa-c tab-icon text-c"></i>
+                                <span>main.c</span>
+                            </div>
+                            <div id="tab-cpp" class="editor-tab" onclick="selectLanguageTab('cpp')">
+                                <i class="fa-solid fa-code tab-icon text-cpp"></i>
+                                <span>main.cpp</span>
+                            </div>
+                        </div>
+
+                        <div class="compiler-workspace">
+                            <div class="editor-container">
+                                <div class="line-numbers" id="lineNumbers">
+                                    <span>1</span>
+                                </div>
+                                <textarea id="codeEditor" class="code-editor" placeholder="Write your code here..." onscroll="syncEditorScroll()" oninput="updateLineNumbers()"></textarea>
+                            </div>
+                            
+                            <div class="compiler-actions-output">
+                                <div class="compiler-actions">
+                                    <button onclick="runCode()" class="run-btn"><i class="fa-solid fa-play"></i> Run Code</button>
+                                    <button onclick="downloadCode()" class="download-btn"><i class="fa-solid fa-download"></i> Download</button>
+                                </div>
+                                
+                                <div class="console-wrapper">
+                                    <span class="console-label">Console Output</span>
+                                    <div class="console-box">
+                                        <pre id="codeOutput" class="code-output">Ready to compile...</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM ROW: Notes (Left), Calculator (Middle), and AI Chatbot (Right) -->
+                <div class="workspace-bottom-row">
+                    <!-- NOTES CARD -->
+                    <div id="notesSection" class="notes-card">
+                        <div class="card-header">
+                            <h3>My Notes</h3>
+                            <button class="card-close-btn" onclick="toggleFeature('notes')" title="Close Card">✕</button>
+                        </div>
+                        <div class="notes-toolbar">
+                            <button class="toolbar-btn" onclick="formatText('bold')" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                            <button class="toolbar-btn" onclick="formatText('italic')" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                            <button class="toolbar-btn" onclick="formatText('formatBlock', 'pre')" title="Code Block"><i class="fa-solid fa-code"></i></button>
+                            <button class="toolbar-btn" onclick="insertLink()" title="Insert Link"><i class="fa-solid fa-link"></i></button>
+                            <button class="toolbar-btn" onclick="formatText('insertUnorderedList')" title="Bullet List"><i class="fa-solid fa-list-ul"></i></button>
+                            <button class="toolbar-btn" onclick="insertImagePrompt()" title="Insert Image"><i class="fa-solid fa-image"></i></button>
+                            <button class="toolbar-btn highlight-btn" onclick="formatText('backColor', '#ffe082')" title="Highlight"><i class="fa-solid fa-marker"></i></button>
+                            <button class="toolbar-btn save-btn" onclick="downloadNotes()" title="Download plain text Notes"><i class="fa-solid fa-file-arrow-down"></i></button>
+                        </div>
+                        <div class="notes-body">
+                            <div contenteditable="true" id="notesArea" class="notes-area" placeholder="Start typing your notes here..." oninput="autoSaveNotes()">
+                                <!-- Notes text content dynamically syncs with server -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CALCULATOR CARD -->
+                    <div id="calculatorSection" class="calculator-card-inline">
+                        <div class="card-header calc-header">
+                            <h3><i class="fa-solid fa-calculator"></i> Calculator</h3>
+                            <button class="card-close-btn" onclick="toggleFeature('calculator')" title="Close Card">✕</button>
+                        </div>
+                        <div class="calculator-body">
+                            <input type="text" id="calcDisplay" class="calc-display" readonly placeholder="0">
+                            <div class="calc-buttons">
+                                <button class="calc-btn op-btn" onclick="clearCalc()">C</button>
+                                <button class="calc-btn op-btn" onclick="appendCalc('/')">/</button>
+                                <button class="calc-btn op-btn" onclick="appendCalc('*')">*</button>
+                                <button class="calc-btn op-btn" onclick="appendCalc('-')">-</button>
+                                
+                                <button class="calc-btn num-btn" onclick="appendCalc('7')">7</button>
+                                <button class="calc-btn num-btn" onclick="appendCalc('8')">8</button>
+                                <button class="calc-btn num-btn" onclick="appendCalc('9')">9</button>
+                                <button class="calc-btn op-btn" onclick="appendCalc('+')">+</button>
+                                
+                                <button class="calc-btn num-btn" onclick="appendCalc('4')">4</button>
+                                <button class="calc-btn num-btn" onclick="appendCalc('5')">5</button>
+                                <button class="calc-btn num-btn" onclick="appendCalc('6')">6</button>
+                                <button class="calc-btn eq-btn" onclick="calculateResult()" style="grid-row: span 2;">=</button>
+                                
+                                <button class="calc-btn num-btn" onclick="appendCalc('1')">1</button>
+                                <button class="calc-btn num-btn" onclick="appendCalc('2')">2</button>
+                                <button class="calc-btn num-btn" onclick="appendCalc('3')">3</button>
+                                
+                                <button class="calc-btn num-btn zero-btn" onclick="appendCalc('0')" style="grid-column: span 2;">0</button>
+                                <button class="calc-btn num-btn" onclick="appendCalc('.')">.</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI CHATBOT CARD (INLINE IN THE GRID) -->
+                    <div id="aiSection" class="ai-chat-card-inline">
+                        <div class="card-header">
+                            <div class="header-brand">
+                                <h3><i class="fa-solid fa-robot"></i> AI Chat Helper</h3>
+                            </div>
+                            <button class="card-close-btn" onclick="toggleFeature('ai')" title="Close Card">✕</button>
+                        </div>
+                        
+                        <div class="ai-helper-body">
+                            <!-- Selector Interface -->
+                            <div id="aiLoadSection" class="ai-selection-view">
+                                <div class="selection-header">
+                                    <i class="fa-solid fa-circle-question question-icon"></i>
+                                    <h4>Ask Learnify AI</h4>
+                                </div>
+                                <p class="selection-info">Select a service to start learning:</p>
+                                <div class="ai-options-grid">
+                                    <button class="ai-service-btn active-service" onclick="loadAIChat('huggingface')">
+                                        <span class="service-icon">🤗</span> HuggingChat AI
+                                    </button>
+                                    <button class="ai-service-btn" onclick="loadAIChat('duckai')">
+                                        <span class="service-icon">🦆</span> DuckDuckGo AI
+                                    </button>
+                                    <button class="ai-service-btn" onclick="loadAIChat('chatgpt')">
+                                        <span class="service-icon">🤖</span> ChatGPT
+                                    </button>
+                                    <button class="ai-service-btn" onclick="loadAIChat('gemini')">
+                                        <span class="service-icon">✨</span> Google Gemini
+                                    </button>
+                                    <button class="ai-service-btn" onclick="loadAIChat('copilot')">
+                                        <span class="service-icon">💡</span> MS Copilot
+                                    </button>
+                                    <button class="ai-service-btn" onclick="loadAIChat('perplexity')">
+                                        <span class="service-icon">🔍</span> Perplexity AI
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Chat Iframe View -->
+                            <div id="aiChatFrame" class="ai-iframe-view" style="display: none;">
+                                <div class="ai-chat-meta">
+                                    <span id="currentAIName" class="current-ai-label">🤗 HuggingChat AI</span>
+                                    <a id="aiExternalLink" href="https://duckduckgo.com/chat" target="_blank" class="change-ai-btn" style="display: none; color: var(--gold-bright); margin-right: 0.5rem;"><i class="fa-solid fa-up-right-from-square"></i> Open in New Tab</a>
+                                    <button class="change-ai-btn" onclick="closeAIChat()"><i class="fa-solid fa-arrow-left"></i> Change AI</button>
+                                </div>
+                                <div class="iframe-container">
+                                    <iframe 
+                                        id="aiIframe" 
+                                        src="" 
+                                        frameborder="0"
+                                        allow="clipboard-write; microphone"
+                                        sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-downloads"
+                                        class="ai-widget-iframe">
+                                    </iframe>
+                                </div>
+                                <div class="iframe-actions">
+                                    <button class="refresh-chat-btn" onclick="refreshAIChat()"><i class="fa-solid fa-rotate"></i> New Chat</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input Area -->
+                        <div class="ai-helper-input-section">
+                            <div class="input-area-row">
+                                <input type="text" id="aiHelperSearch" class="widget-chat-input" placeholder="Ask me anything...">
+                                <button class="send-prompt-btn" onclick="submitWidgetQuery()"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                            <div class="quick-prompt-section">
+                                <span class="quick-prompt-label">Quick prompt</span>
+                                <button class="quick-prompt-btn" onclick="applyQuickPrompt('Explain React Hooks?')">
+                                    <span>Explain React Hooks?</span>
+                                    <i class="fa-solid fa-arrow-right-long icon-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD POPUPS -->
+    <div id="generalPopup" class="general-popup-overlay" style="display: none;" onclick="closePopup()">
+        <div class="popup-card" onclick="event.stopPropagation()">
+            <div class="popup-header">
+                <h3 id="popupTitle">Notification</h3>
+                <button class="close-btn" onclick="closePopup()">✕</button>
+            </div>
+            <div class="popup-body">
+                <p id="popupContent">Details go here...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="learning-script.js"></script>
+</body>
+</html>
